@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edufiner · 물품 구입 품의 도우미</title>
-<meta name="description" content="쇼핑몰 장바구니를 읽어 K-에듀파인 품목내역 엑셀과 기안문 본문을 만들어 주는 Windows 프로그램입니다. 선생님 계정에 관리자 권한 없이 설치됩니다.">
-<meta property="og:title" content="Edufiner · 물품 구입 품의 도우미">
-<meta property="og:description" content="장바구니를 읽어 에듀파인 품목내역 엑셀과 기안문 본문을 만들어 줍니다.">
-<meta property="og:image" content="https://hermits-diner.github.io/edufiner-download/img/sheet-light.png">
+<title>Edufiner: 장바구니를 품의서로</title>
+<meta name="description" content="쇼핑몰 장바구니를 읽어 K‑에듀파인 품목내역 엑셀과 기안문 본문을 만들어 주는 Windows 프로그램입니다. 관리자 권한 없이 내 계정에 설치됩니다.">
+<link rel="canonical" href="https://hermits-diner.github.io/edufiner-download/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hermits-diner.github.io/edufiner-download/">
+<meta property="og:title" content="Edufiner: 장바구니를 품의서로">
+<meta property="og:description" content="장바구니를 읽어 에듀파인 품목내역 엑셀과 기안문 본문을 만들어 줍니다. Windows용, 무료.">
+<meta property="og:image" content="https://hermits-diner.github.io/edufiner-download/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E6EAEF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161C" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,184 +24,250 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* 앱과 같은 재료: 결재판(책상) 위에 품의서 종이. 붉은 인주색은 앱 화면 속 합계 도장에만 둔다. */
   :root {
-    --paper: #FCFAF5; --desk: #E6EAEF; --ink: #1C2B3A; --ink-hover: #2C4157;
-    --muted: #4A5763; --rule: rgba(28,43,58,.14); --seal: #B3122E; --accent: #2F64A8;
-    --warn-wash: #FBF4DF; --warn-ink: #6E4B00; --warn-bar: #A87E1A; --card: #FFFFFF;
+    --desk: #E6EAEF; --desk-line: #CFD6DE; --paper: #FCFAF5; --ink: #1C2B3A; --ink-hover: #2C4157;
+    --muted: #4A5763; --rule: #DCD8CF; --accent: #2F64A8; --on-ink: #FFFFFF;
+    --warn-wash: #FBF4DF; --warn-ink: #5C3F00; --warn-bar: #A87E1A;
+    --shadow: 0 1px 2px rgba(28,43,58,.10), 0 12px 32px -8px rgba(28,43,58,.22);
     --serif: "Gowun Batang", "Batang", serif;
-    --sans: "IBM Plex Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    --sans: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    --measure: 34em; --sheet: #FCFAF5; --editor: #FEFDFA;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #161D25; --desk: #10161C; --ink: #E7ECF1; --ink-hover: #FFFFFF;
-      --muted: #A9B4BF; --rule: rgba(231,236,241,.16); --seal: #E0566B; --accent: #8DB4EA;
-      --warn-wash: #2A2412; --warn-ink: #F0D28A; --warn-bar: #C9A146; --card: #1C252F;
+      --desk: #10161C; --desk-line: #26303A; --paper: #161D25; --ink: #E7ECF1; --ink-hover: #FFFFFF;
+      --muted: #A9B4BF; --rule: #2A343E; --accent: #8DB4EA; --on-ink: #10161C;
+      --warn-wash: #2A2412; --warn-ink: #F0D28A; --warn-bar: #C9A146;
+      --shadow: 0 1px 2px rgba(0,0,0,.5), 0 16px 40px -8px rgba(0,0,0,.6); --sheet: #1F252D; --editor: #1B2128;
     }
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font: 16px/1.7 var(--sans); word-break: keep-all; overflow-wrap: anywhere;
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.75 var(--sans); word-break: keep-all; overflow-wrap: break-word; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: 12px; top: -48px; padding: 8px 14px; background: var(--ink); color: var(--on-ink); border-radius: 6px; z-index: 10; }
+  .skip:focus { top: 12px; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+  h1, h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -.012em; margin: 0; }
+  h2 { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.125rem); line-height: 1.3; }
+  h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.5; margin: 0; }
+  p { margin: 0; }
+
+  /* ── 머리: 결재판 ── */
+  .desk { background: var(--desk); }
+  .top { display: flex; align-items: center; gap: 10px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+  .brand img { width: 26px; height: 26px; }
+  .brand b { font-family: var(--serif); font-size: 1.375rem; font-weight: 700; }
+  .brand span { color: var(--muted); font-size: .875rem; padding-top: 3px; }
+  .top nav { margin-left: auto; display: flex; gap: 4px; }
+  .top nav a { color: var(--muted); text-decoration: none; font-size: .9375rem; padding: 8px 12px; border-radius: 6px; }
+  .top nav a:hover { color: var(--ink); background: rgba(127,140,155,.14); }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: clamp(40px, 6vw, 88px); padding-top: clamp(40px, 6vw, 72px); }
+  .hero-text { padding-bottom: 72px; align-self: center; }
+  .hero h1 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4rem); line-height: 1.16; margin-bottom: 24px; }
+  .lead { font-size: 1.1875rem; line-height: 1.7; color: var(--muted); max-width: 25em; margin-bottom: 36px; }
+  .cta { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px 0 24px; border-radius: 8px;
+         background: var(--ink); color: var(--on-ink); font-weight: 600; font-size: 1.0625rem; text-decoration: none; box-shadow: var(--shadow); }
+  .cta:hover { background: var(--ink-hover); }
+  .cta svg { width: 20px; height: 20px; flex: none; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 28px 0 0; font-size: .9375rem; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .portable { margin-top: 20px; font-size: .9375rem; color: var(--muted); }
+  .mobile-note { display: none; margin-top: 20px; font-size: .9375rem; color: var(--muted); }
+  @media (hover: none) and (pointer: coarse) { .mobile-note { display: block; } }
+
+  /* 품의서 한 장이 결재판에서 아래 구역(종이색)으로 이어진다 */
+  .sheet { align-self: end; margin: 0; }
+  .sheet picture { display: block; background: var(--sheet); border-radius: 10px 10px 0 0; padding: 28px 28px 0; box-shadow: var(--shadow); }
+  .sheet img { width: 100%; }
+
+  /* ── 기안 순서: 공문 번호 체계 1. 가. 나. ── */
+  section { padding: clamp(64px, 8vw, 104px) 0; }
+  .flow-head { margin-bottom: 40px; }
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: start; }
+  .flow-head h2 { margin-bottom: 12px; }
+  .flow-head .intro { color: var(--muted); max-width: var(--measure); }
+  .doc { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+  .doc > li { counter-increment: n; display: grid; grid-template-columns: 2.2em 1fr; padding: 22px 0; border-top: 1px solid var(--rule); }
+  .doc > li:last-child { border-bottom: 1px solid var(--rule); }
+  .doc > li::before { content: counter(n) "."; font-family: var(--serif); font-weight: 700; font-size: 1.1875rem; line-height: 1.4; }
+  .doc h3 { font-family: var(--serif); font-size: 1.1875rem; font-weight: 700; line-height: 1.4; margin-bottom: 6px; }
+  .ga { list-style: none; margin: 0; padding: 0; color: var(--muted); max-width: var(--measure); }
+  .ga li { display: grid; grid-template-columns: 1.7em 1fr; }
+  .ga li::before { content: attr(data-n); }
+  .result { position: sticky; top: 32px; margin: 0; padding-top: 22px; }
+  .result picture { display: block; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--rule); background: var(--editor); padding: 18px 8px 10px; }
+  .result figcaption { margin-top: 14px; color: var(--muted); font-size: .9375rem; }
+
+  /* ── 설치 ── */
+  .install { background: var(--desk); }
+  .install h2 { margin-bottom: 40px; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; counter-reset: s; }
+  .steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 18px; }
+  .steps li::before { content: counter(s); display: block; font-family: var(--serif); font-weight: 700; font-size: 2rem; line-height: 1; margin-bottom: 14px; }
+  .steps h3 { margin-bottom: 6px; }
+  .steps p { color: var(--muted); }
+  kbd { font: 500 .875em var(--sans); padding: 1px 7px; border: 1px solid var(--desk-line); border-bottom-width: 2px; border-radius: 5px; background: var(--paper); color: var(--ink); white-space: nowrap; }
+  .install .after { margin-top: 36px; color: var(--muted); max-width: 44em; }
+
+  /* ── 알아 둘 것 ── */
+  .notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .notes h2 { margin-bottom: 20px; }
+  .notes ul { margin: 0; padding: 0; list-style: none; }
+  .notes li { padding: 12px 0; border-top: 1px solid var(--rule); color: var(--muted); }
+  .trial { background: var(--warn-wash); border-left: 3px solid var(--warn-bar); padding: 28px 32px 16px; border-radius: 0 10px 10px 0; color: var(--warn-ink); }
+  .trial h2 { font-size: 1.5rem; margin-bottom: 12px; }
+  .trial li { color: var(--warn-ink); border-top-color: rgba(168,126,26,.3); }
+
+  /* ── 파일 ── */
+  .files h2 { margin-bottom: 24px; }
+  table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  th, td { text-align: left; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  th { font-weight: 500; color: var(--muted); font-size: .875rem; border-bottom-color: var(--ink); }
+  .size { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.name a { white-space: nowrap; display: inline-block; padding-block: 4px; margin-block: -4px; }
+  .hash { width: 30%; }
+  .hash code { font: .75rem/1.5 Consolas, "Cascadia Mono", monospace; color: var(--muted); word-break: break-all; }
+  .files .more { margin-top: 20px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--rule); padding: 32px 0 48px; color: var(--muted); font-size: .875rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding-bottom: 0; }
+    .sheet { max-width: 560px; }
+    .flow, .notes { grid-template-columns: 1fr; }
+    .result { position: static; max-width: 560px; }
+    .steps { grid-template-columns: 1fr; gap: 28px; }
+    .top nav { display: none; }
+    .hash { display: none; }
   }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-
-  header.top { border-bottom: 1px solid var(--rule); }
-  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
-  header.top img { width: 28px; height: 28px; }
-  header.top .name { font-family: var(--serif); font-size: 22px; font-weight: 700; }
-  header.top .sub { color: var(--muted); font-size: 14px; }
-  header.top nav { margin-left: auto; display: flex; gap: 20px; font-size: 15px; }
-  header.top nav a { color: var(--muted); text-decoration: none; }
-  header.top nav a:hover { color: var(--ink); text-decoration: underline; }
-
-  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: start; padding-top: 64px; padding-bottom: 72px; }
-  .hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 5vw, 50px); line-height: 1.25; margin: 0 0 20px; letter-spacing: -.01em; }
-  .hero h1 .seal { color: var(--seal); }
-  .hero p.lead { font-size: 18px; color: var(--muted); margin: 0 0 32px; max-width: 30em; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 10px;
-    background: var(--ink); color: var(--paper); font-weight: 600; font-size: 17px; text-decoration: none;
-    box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 4px 14px rgba(28,43,58,.16);
+  @media (max-width: 640px) {
+    .wrap { width: calc(100% - 40px); }
+    .brand span { display: none; }
+    .sheet { margin-inline: -20px; max-width: none; }
+    .sheet picture { padding: 14px 14px 0; border-radius: 0; }
+    .size { display: none; }
+    td.name a { white-space: normal; word-break: break-all; }
+    .trial { padding: 24px 24px 12px; }
   }
-  .btn:hover { background: var(--ink-hover); }
-  .btn svg { width: 20px; height: 20px; flex: none; }
-  .meta { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
-  .alt { margin: 6px 0 0; font-size: 14px; }
-  .mobile-note { display: none; margin: 16px 0 0; font-size: 14px; color: var(--muted); }
-
-  .shot { position: relative; }
-  .shot picture img {
-    display: block; width: 100%; height: auto; border-radius: 12px;
-    border: 1px solid var(--rule); box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 18px 48px rgba(28,43,58,.16);
-  }
-  .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
-
-  section { padding: 56px 0; border-top: 1px solid var(--rule); }
-  h2 { font-family: var(--serif); font-size: 28px; font-weight: 700; margin: 0 0 28px; }
-  h3 { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
-
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; list-style: none; padding: 0; margin: 0; }
-  .features li p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; max-width: 46em; }
-  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
-  ol.steps li::before {
-    content: counter(s); width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--ink);
-    display: grid; place-items: center; font-weight: 600; font-size: 15px; margin-top: -1px;
-  }
-  ol.steps p { margin: 0; color: var(--muted); font-size: 15px; }
-  .note { margin: 28px 0 0; color: var(--muted); font-size: 15px; max-width: 46em; }
-  code { font-family: Consolas, "D2Coding", monospace; font-size: .9em; }
-  .files td:first-child, .files .size { white-space: nowrap; }
-  kbd { font-family: var(--sans); font-size: .92em; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; background: var(--card); color: var(--ink); }
-
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-  .two ul { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: 15px; }
-  .two ul li + li { margin-top: 8px; }
-  .warn { background: var(--warn-wash); border-left: 3px solid var(--warn-bar); padding: 18px 22px; border-radius: 0 8px 8px 0; color: var(--warn-ink); }
-  .warn h3 { color: var(--warn-ink); }
-  .warn ul { color: var(--warn-ink); }
-
-  .files { width: 100%; border-collapse: collapse; font-size: 15px; }
-  .files th, .files td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .files th { font-weight: 600; color: var(--muted); font-size: 13px; }
-  .files code { font-size: 12px; color: var(--muted); word-break: break-all; }
-
-  footer { border-top: 1px solid var(--rule); padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
-  footer p { margin: 4px 0; }
-
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; padding-bottom: 56px; }
-    .features { grid-template-columns: 1fr 1fr; }
-    .two { grid-template-columns: 1fr; gap: 36px; }
-    header.top nav { display: none; }
-  }
-  @media (max-width: 560px) {
-    .features { grid-template-columns: 1fr; }
-    .files .size, .files .hash { display: none; }
-    .files td:first-child { white-space: normal; word-break: break-all; }
-  }
-  @media (pointer: coarse) and (max-width: 860px) { .mobile-note { display: block; } }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <img src="img/mark.svg" alt="">
-    <span class="name">Edufiner</span>
-    <span class="sub">물품 구입 품의 도우미</span>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="desk">
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="img/mark.svg" alt="" width="26" height="26"><b>Edufiner</b><span>물품 구입 품의 도우미</span></a>
     <nav aria-label="페이지 안 이동">
-      <a href="#features">하는 일</a>
+      <a href="#flow">기안 순서</a>
       <a href="#install">설치</a>
       <a href="#files">파일</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main>
-  <div class="wrap hero">
-    <div>
-      <h1>장바구니를<br><span class="seal">품의서</span>로</h1>
-      <p class="lead">쇼핑몰 장바구니에 담은 물품을 읽어 K-에듀파인 품목내역 엑셀과 기안문 본문을 만들어 줍니다. 합계와 배송비가 맞는지도 함께 확인합니다.</p>
-      <a class="btn" id="dl-setup" href="https://github.com/hermits-diner/edufiner-download/releases/download/v0.1.2/Edufiner-Setup-0.1.2.exe">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+  <div class="wrap hero" id="main">
+    <div class="hero-text">
+      <h1>장바구니를<br>품의서로</h1>
+      <p class="lead">쇼핑몰 장바구니에서 체크한 물품을 읽어 K‑에듀파인 품목내역 엑셀과 기안문 본문을 만들어 줍니다. 빠진 배송비와 틀린 합계도 기안 올리기 전에 찾아 줍니다.</p>
+      <a class="cta" id="dl-setup" href="https://github.com/hermits-diner/edufiner-download/releases/download/v0.1.2/Edufiner-Setup-0.1.2.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4.5 20.5h15"/></svg>
         Windows용 내려받기
       </a>
-      <p class="meta"><span id="ver">버전 0.1.2 시험판</span> · <span id="size">89MB</span> · Windows 10·11 (64비트)</p>
-      <p class="alt">설치하지 않고 쓰려면 <a id="dl-exe" href="https://github.com/hermits-diner/edufiner-download/releases/download/v0.1.2/Edufiner.exe">Edufiner.exe</a>만 내려받아 실행해도 됩니다.</p>
-      <p class="mobile-note">Windows PC 프로그램입니다. 학교 PC에서 이 페이지를 열어 내려받으세요.</p>
+      <dl class="facts">
+        <dt>버전</dt><dd id="ver">0.1.2 시험판</dd>
+        <dt>크기</dt><dd id="size">89MB</dd>
+        <dt>필요한 것</dt><dd>Windows 10 또는 11 (64비트)</dd>
+        <dt>설치</dt><dd>관리자 권한 없이 내 계정에만</dd>
+      </dl>
+      <p class="portable">설치하지 않고 쓰려면 <a id="dl-exe" href="https://github.com/hermits-diner/edufiner-download/releases/download/v0.1.2/Edufiner.exe">Edufiner.exe</a>만 내려받아 실행해도 됩니다.</p>
+      <p class="mobile-note">Windows PC에서 쓰는 프로그램입니다. 학교 PC에서 이 주소를 열어 내려받으세요.</p>
     </div>
-    <figure class="shot">
+    <figure class="sheet">
       <picture>
-        <source srcset="img/sheet-dark.webp" media="(prefers-color-scheme: dark)" type="image/webp">
-        <source srcset="img/sheet-light.webp" type="image/webp">
-        <img src="img/sheet-light.png" width="610" height="1010" alt="Edufiner 화면. 기안 정보, 품목 5개와 단가·금액·배송비 표, 배송비가 빠졌다는 노란 안내, 합계 198,000원 도장이 보인다.">
+        <source srcset="img/hero-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="img/hero-light.webp" width="1104" height="1860" fetchpriority="high"
+             alt="Edufiner의 품의서 화면. 1학년 과학실험 소모품 구입 기안에 품목 5개가 들어 있고, 배송비 3,000원이 빠졌다는 노란 안내와 합계 198,000원 도장이 보인다.">
       </picture>
-      <figcaption>예시 기안. 품목 표 아래에 빠진 배송비를 알려 주고, 합계를 도장으로 보여 줍니다.</figcaption>
     </figure>
   </div>
+</div>
 
-  <section id="features">
-    <div class="wrap">
-      <h2>하는 일</h2>
-      <ul class="features">
-        <li><h3>장바구니 읽기</h3><p>G마켓, 옥션, 11번가 같은 쇼핑몰 장바구니에서 체크한 품목만 읽습니다. 견적서 파일, 화면 캡처, 영수증 사진에서도 가져옵니다.</p></li>
-        <li><h3>금액 확인</h3><p>합계를 숫자와 한글로 적고, 배송비가 빠졌거나 견적서 금액과 다르면 알려 줍니다.</p></li>
-        <li><h3>에듀파인 엑셀</h3><p>에듀파인에서 내려받는 품목내역 양식 그대로 채웁니다. 학교 양식이 다르면 그 파일을 한 번 등록하면 됩니다.</p></li>
-        <li><h3>기안문 본문</h3><p>기본 서식으로 바로 쓰거나, 쓰고 있는 AI(Claude, ChatGPT, Gemini)에 초안을 부탁합니다.</p></li>
-        <li><h3>증빙 모아 두기</h3><p>엑셀, 견적서나 장바구니 PDF, 캡처, 본문을 기안마다 한 폴더에 저장합니다.</p></li>
-        <li><h3>협의회 식비·다과</h3><p>영수증 사진으로 금액을 채우고, 1인 기준을 넘는지 확인합니다. 기준 금액은 설정에서 바꿀 수 있습니다.</p></li>
-      </ul>
+<main>
+  <section id="flow">
+    <div class="wrap flow-head">
+      <h2>기안 순서</h2>
+      <p class="intro">앱 화면도 품의서와 같은 순서로 되어 있습니다. 위에서부터 채워 내려가면 됩니다.</p>
+    </div>
+    <div class="wrap flow">
+      <div>
+        <ol class="doc">
+          <li><div><h3>품목 가져오기</h3>
+            <ul class="ga">
+              <li data-n="가.">G마켓, 옥션, 11번가 같은 쇼핑몰 장바구니에서 체크한 품목만 읽습니다.</li>
+              <li data-n="나.">견적서 파일, 화면 캡처, 영수증 사진, 복사한 글에서도 가져옵니다.</li>
+            </ul></div></li>
+          <li><div><h3>금액 확인</h3>
+            <ul class="ga">
+              <li data-n="가.">배송비가 빠졌거나 견적서 금액과 다르면 노란 상자로 알려 줍니다.</li>
+              <li data-n="나.">비품일 수 있는 품목과 금액대별 절차도 함께 짚어 줍니다.</li>
+            </ul></div></li>
+          <li><div><h3>본문 쓰기</h3>
+            <ul class="ga">
+              <li data-n="가.">기본 서식으로 바로 쓰거나, 쓰고 있는 AI(Claude, ChatGPT, Gemini)에 초안을 부탁합니다.</li>
+              <li data-n="나.">우리 학교 기안문 예시를 넣어 두면 AI가 그 문체를 따릅니다.</li>
+            </ul></div></li>
+          <li><div><h3>모두 저장</h3>
+            <ul class="ga">
+              <li data-n="가.">에듀파인 품목내역 엑셀을 내려받는 양식 그대로 채웁니다. 학교 양식이 다르면 한 번 등록하면 됩니다.</li>
+              <li data-n="나.">견적서나 장바구니 PDF, 캡처, 본문까지 기안마다 한 폴더에 모읍니다.</li>
+            </ul></div></li>
+        </ol>
+      </div>
+      <figure class="result">
+        <picture>
+          <source srcset="img/body-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="img/body-light.webp" width="1076" height="494" loading="lazy"
+               alt="기본 서식으로 쓴 기안문 본문. 관련 근거와 구입 목적에 이어 품명, 소요예산 금198,000원(금일십구만팔천원), 구입처, 납품장소, 세부내역이 가. 나. 다. 순서로 적혀 있다.">
+        </picture>
+        <figcaption>기본 서식으로 쓴 본문입니다. 금액은 숫자와 한글로 함께 적습니다.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section id="install">
+  <section class="install" id="install">
     <div class="wrap">
       <h2>설치</h2>
       <ol class="steps">
-        <li><div><h3>설치 파일 내려받기</h3><p>위의 <b>Windows용 내려받기</b>를 눌러 <code>Edufiner-Setup</code> 파일을 받아 실행합니다.</p></div></li>
-        <li><div><h3>"Windows의 PC 보호" 창이 뜨면</h3><p><kbd>추가 정보</kbd>를 누른 뒤 <kbd>실행</kbd>을 누릅니다. 아직 코드 서명을 받지 않은 프로그램이라 나오는 창입니다.</p></div></li>
-        <li><div><h3>설치 끝</h3><p>관리자 권한 없이 내 Windows 계정에만 설치되고, 시작 메뉴에 Edufiner가 생깁니다. 바탕 화면 바로 가기는 설치할 때 고를 수 있습니다.</p></div></li>
+        <li><h3>설치 파일 내려받기</h3><p>위의 <b>Windows용 내려받기</b>를 눌러 받은 파일을 실행합니다.</p></li>
+        <li><h3>PC 보호 창이 뜨면</h3><p><kbd>추가 정보</kbd>를 누른 뒤 <kbd>실행</kbd>을 누릅니다. 아직 코드 서명을 받지 않아서 뜨는 창입니다.</p></li>
+        <li><h3>시작 메뉴에서 열기</h3><p>내 Windows 계정에만 설치되고 시작 메뉴에 Edufiner가 생깁니다. 바탕 화면 바로 가기는 설치할 때 고릅니다.</p></li>
       </ol>
-      <p class="note">지울 때는 Windows 설정 → 앱에서 Edufiner를 지웁니다. 설정과 기안 이력은 남아 있어서, 다시 설치하면 이어서 쓸 수 있습니다.</p>
+      <p class="after">지울 때는 Windows 설정 → 앱에서 Edufiner를 지웁니다. 설정과 기안 이력은 남아 있어서 다시 설치하면 이어서 쓸 수 있습니다.</p>
     </div>
   </section>
 
   <section>
-    <div class="wrap two">
+    <div class="wrap notes">
       <div>
         <h2>내 정보는 내 PC에</h2>
         <ul>
           <li>기안 내용, 설정, 이력은 이 PC에만 저장합니다. Edufiner가 따로 받아 가는 서버는 없습니다.</li>
-          <li>AI 초안을 부탁할 때는 선생님이 로그인한 AI 사이트로 내용이 갑니다. 보내기 전에 전화번호와 주민번호 모양은 가립니다.</li>
-          <li>쇼핑몰 로그인을 저장하면 Windows 암호화로 보관해서, 이 PC의 내 계정에서만 풀립니다.</li>
+          <li>AI 초안을 부탁할 때만 선생님이 로그인한 AI 사이트로 내용이 갑니다. 보내기 전에 전화번호와 주민번호 모양은 가립니다.</li>
+          <li>쇼핑몰 로그인을 저장하면 Windows 암호화로 보관해서 이 PC의 내 계정에서만 풀립니다.</li>
         </ul>
       </div>
-      <div class="warn">
-        <h3>시험판입니다</h3>
+      <div class="trial">
+        <h2>시험판입니다</h2>
         <ul>
           <li>실제 에듀파인에 품목내역 엑셀을 올리는 것은 아직 확인하는 중입니다.</li>
           <li>배송비를 넣는 방식은 학교마다 다를 수 있으니 처음 한 번은 행정실에 확인하세요.</li>
@@ -203,26 +277,26 @@
     </div>
   </section>
 
-  <section id="files">
+  <section class="files" id="files">
     <div class="wrap">
       <h2>파일</h2>
-      <table class="files">
-        <thead><tr><th>파일</th><th class="size">크기</th><th>쓰임</th><th class="hash">SHA-256</th></tr></thead>
+      <table>
+        <thead><tr><th scope="col">파일</th><th scope="col">쓰임</th><th scope="col" class="size">크기</th><th scope="col" class="hash">SHA-256</th></tr></thead>
         <tbody>
-          <tr><td><a data-asset="Edufiner-Setup" href="https://github.com/hermits-diner/edufiner-download/releases/download/v0.1.2/Edufiner-Setup-0.1.2.exe">Edufiner-Setup-0.1.2.exe</a></td><td class="size">89.1MB</td><td>설치 프로그램</td><td class="hash"><code>3534407369A1630023894C87E7FE3F55B8DEBAA0D2EA2A4CB5CB1882C8792085</code></td></tr>
-          <tr><td><a data-asset="Edufiner.exe" href="https://github.com/hermits-diner/edufiner-download/releases/download/v0.1.2/Edufiner.exe">Edufiner.exe</a></td><td class="size">94.6MB</td><td>설치 없이 바로 실행</td><td class="hash"><code>910A0288DC7C20F46E5D17C166FE955DC84B578ECCF69252C92405ADB918370F</code></td></tr>
-          <tr><td><a data-asset="Edufiner-browser-extension" href="https://github.com/hermits-diner/edufiner-download/releases/download/v0.1.2/Edufiner-browser-extension.zip">Edufiner-browser-extension.zip</a></td><td class="size">9KB</td><td>평소 쓰는 Chrome·Edge 장바구니를 앱으로 보내는 확장(선택). 설치 방법은 앱 안 안내에 있습니다.</td><td class="hash"></td></tr>
+          <tr><td class="name"><a data-asset="Edufiner-Setup" href="https://github.com/hermits-diner/edufiner-download/releases/download/v0.1.2/Edufiner-Setup-0.1.2.exe">Edufiner-Setup-0.1.2.exe</a></td><td>설치 프로그램</td><td class="size">89.1MB</td><td class="hash"><code>3534407369A1630023894C87E7FE3F55B8DEBAA0D2EA2A4CB5CB1882C8792085</code></td></tr>
+          <tr><td class="name"><a data-asset="Edufiner.exe" href="https://github.com/hermits-diner/edufiner-download/releases/download/v0.1.2/Edufiner.exe">Edufiner.exe</a></td><td>설치 없이 바로 실행</td><td class="size">94.6MB</td><td class="hash"><code>910A0288DC7C20F46E5D17C166FE955DC84B578ECCF69252C92405ADB918370F</code></td></tr>
+          <tr><td class="name"><a data-asset="Edufiner-browser-extension" href="https://github.com/hermits-diner/edufiner-download/releases/download/v0.1.2/Edufiner-browser-extension.zip">Edufiner-browser-extension.zip</a></td><td>평소 쓰는 Chrome·Edge 장바구니를 앱으로 보내는 확장(선택). 설치 방법은 앱 안내를 따르세요.</td><td class="size">9KB</td><td class="hash"><code></code></td></tr>
         </tbody>
       </table>
-      <p class="note">바뀐 점과 이전 버전은 <a id="notes" href="https://github.com/hermits-diner/edufiner-download/releases">릴리스 기록</a>에 있습니다.</p>
+      <p class="more">바뀐 점과 이전 버전은 <a id="notes" href="https://github.com/hermits-diner/edufiner-download/releases">릴리스 기록</a>에서 볼 수 있습니다.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
+    <p>문제를 찾으셨으면 <a href="https://github.com/hermits-diner/edufiner-download/issues">GitHub 이슈</a>로 알려 주세요.</p>
     <p>글꼴: IBM Plex Sans KR, 고운바탕 (SIL Open Font License)</p>
-    <p>문제를 찾으셨으면 <a href="https://github.com/hermits-diner/edufiner-download/issues">여기에 알려 주세요</a>.</p>
   </div>
 </footer>
 
@@ -236,8 +310,7 @@
     if (!rel) return;
     const assets = rel.assets || [];
     const find = p => assets.find(a => a.name.startsWith(p));
-    const mb = n => n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.ceil(n / 1024) + 'KB';
-    const ver = rel.tag_name.replace(/^v/, '');
+    const fmt = n => n >= 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.ceil(n / 1024) + 'KB';
     const setup = find('Edufiner-Setup');
     if (setup) {
       document.getElementById('dl-setup').href = setup.browser_download_url;
@@ -245,16 +318,16 @@
     }
     const exe = find('Edufiner.exe');
     if (exe) document.getElementById('dl-exe').href = exe.browser_download_url;
-    document.getElementById('ver').textContent = '버전 ' + ver + (rel.prerelease ? ' 시험판' : '');
-    document.querySelectorAll('.files a[data-asset]').forEach(a => {
+    document.getElementById('ver').textContent = rel.tag_name.replace(/^v/, '') + (rel.prerelease ? ' 시험판' : '');
+    document.querySelectorAll('a[data-asset]').forEach(a => {
       const asset = find(a.dataset.asset);
       if (!asset) return;
+      const row = a.closest('tr');
       a.href = asset.browser_download_url;
       a.textContent = asset.name;
-      const row = a.closest('tr');
-      row.querySelector('.size').textContent = mb(asset.size);
+      row.querySelector('.size').textContent = fmt(asset.size);
       const h = row.querySelector('.hash code');
-      if (h && asset.digest && asset.digest.startsWith('sha256:')) h.textContent = asset.digest.slice(7).toUpperCase();
+      if (asset.digest && asset.digest.startsWith('sha256:')) h.textContent = asset.digest.slice(7).toUpperCase();
     });
     document.getElementById('notes').href = rel.html_url;
   } catch (e) { /* 적어 둔 값 사용 */ }
