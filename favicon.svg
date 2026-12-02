@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Edufiner 品 인장">
+  <style>.seal{fill:#B3122E}.mark{stroke:#FFFFFF}@media (prefers-color-scheme:dark){.seal{fill:#F0646F}.mark{stroke:#1E242C}}</style>
+  <rect x="8" y="8" width="240" height="240" rx="28" class="seal"/>
+  <rect x="29" y="29" width="198" height="198" rx="12.6" fill="none" class="mark" stroke-width="6"/>
+  <rect x="100" y="51" width="56" height="56" fill="none" class="mark" stroke-width="14"/>
+  <rect x="57" y="137" width="56" height="56" fill="none" class="mark" stroke-width="14"/>
+  <rect x="143" y="137" width="56" height="56" fill="none" class="mark" stroke-width="14"/>
+</svg>
