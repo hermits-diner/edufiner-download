@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사용 설명서 · Edufiner</title>
+<meta name="description" content="Edufiner 사용 설명서: 설치, 처음 한 번 할 일, 기안 순서, 배송비·협의회비 기준, 설정 나누기, 문제 해결.">
+<link rel="canonical" href="https://hermits-diner.github.io/edufiner-download/guide.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hermits-diner.github.io/edufiner-download/guide.html">
+<meta property="og:title" content="Edufiner 사용 설명서">
+<meta property="og:description" content="장바구니를 읽어 에듀파인 품목내역 엑셀과 기안문 본문을 만드는 순서를 처음부터 안내합니다.">
+<meta property="og:image" content="https://hermits-diner.github.io/edufiner-download/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E6EAEF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10161C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* 내려받기 페이지(index.html)와 같은 색·글꼴. 설명서는 품의서처럼 1. 가. 1) 번호로 읽힌다. */
+  :root {
+    --desk: #E6EAEF; --desk-line: #CFD6DE; --paper: #FCFAF5; --ink: #1C2B3A; --ink-hover: #2C4157;
+    --muted: #4A5763; --rule: #DCD8CF; --accent: #2F64A8; --on-ink: #FFFFFF;
+    --warn-wash: #FBF4DF; --warn-ink: #5C3F00; --warn-bar: #A87E1A;
+    --note-wash: #EEF2F6;
+    --serif: "Gowun Batang", "Batang", serif;
+    --sans: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    --measure: 40em;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --desk: #10161C; --desk-line: #26303A; --paper: #161D25; --ink: #E7ECF1; --ink-hover: #FFFFFF;
+      --muted: #A9B4BF; --rule: #2A343E; --accent: #8DB4EA; --on-ink: #10161C;
+      --warn-wash: #2A2412; --warn-ink: #F0D28A; --warn-bar: #C9A146;
+      --note-wash: #1C242D;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.8 var(--sans); word-break: keep-all; overflow-wrap: break-word; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: 12px; top: -48px; padding: 8px 14px; background: var(--ink); color: var(--on-ink); border-radius: 6px; z-index: 10; }
+  .skip:focus { top: 12px; }
+  .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+  h1, h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -.012em; margin: 0; }
+  p { margin: 0; }
+
+  /* ── 머리 ── */
+  .desk { background: var(--desk); }
+  .top { display: flex; align-items: center; gap: 10px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+  .brand img { width: 26px; height: 26px; }
+  .brand b { font-family: var(--serif); font-size: 1.375rem; font-weight: 700; }
+  .brand span { color: var(--muted); font-size: .875rem; padding-top: 3px; }
+  .top nav { margin-left: auto; display: flex; gap: 4px; }
+  .top nav a { color: var(--muted); text-decoration: none; font-size: .9375rem; padding: 8px 12px; border-radius: 6px; }
+  .top nav a:hover, .top nav a[aria-current] { color: var(--ink); background: rgba(127,140,155,.14); }
+  .title { padding: clamp(36px, 5vw, 64px) 0 clamp(32px, 4vw, 48px); }
+  .title h1 { font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3rem); line-height: 1.2; margin-bottom: 14px; }
+  .title p { color: var(--muted); font-size: 1.125rem; max-width: 34em; }
+
+  /* ── 차례 + 본문 ── */
+  .layout { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); padding: clamp(40px, 5vw, 64px) 0 96px; }
+  .toc { position: sticky; top: 24px; align-self: start; font-size: .9375rem; }
+  .toc p { font-weight: 600; margin-bottom: 8px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .toc li { counter-increment: t; }
+  .toc a { display: grid; grid-template-columns: 1.9em 1fr; padding: 5px 0; color: var(--muted); text-decoration: none; line-height: 1.5; }
+  .toc a::before { content: counter(t) "."; font-family: var(--serif); font-weight: 700; }
+  .toc a:hover { color: var(--ink); }
+
+  article { max-width: var(--measure); counter-reset: sec; }
+  article > section { counter-increment: sec; padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--rule); }
+  article > section:last-child { border-bottom: 0; margin-bottom: 0; }
+  article h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); line-height: 1.35; margin-bottom: 18px; display: grid; grid-template-columns: 1.5em 1fr; }
+  article h2::before { content: counter(sec) "."; }
+  article h3 { font-family: var(--serif); font-size: 1.1875rem; font-weight: 700; line-height: 1.45; margin: 32px 0 10px; }
+  article > section > p, article .p { color: var(--muted); margin-bottom: 14px; }
+  article b, article strong { color: var(--ink); font-weight: 600; }
+
+  /* 가. 나. 다. */
+  .ga { list-style: none; margin: 0 0 14px; padding: 0; color: var(--muted); }
+  /* 번호는 왼쪽에 띄워 두고 글은 한 덩어리로 흐르게 한다 (글 안의 code·굵은 글자가 따로 떨어지지 않게) */
+  .ga > li { position: relative; padding: 3px 0 3px 1.9em; }
+  .ga > li::before { content: attr(data-n); color: var(--ink); position: absolute; left: 0; }
+  /* 1) 2) 3): 따라 하는 순서 */
+  .do { list-style: none; margin: 0 0 14px; padding: 0; counter-reset: d; }
+  .do > li { counter-increment: d; display: grid; grid-template-columns: 2.1em 1fr; padding: 12px 0; border-top: 1px solid var(--rule); color: var(--muted); }
+  .do > li:last-child { border-bottom: 1px solid var(--rule); }
+  .do > li::before { content: counter(d) ")"; color: var(--ink); font-weight: 600; }
+  .do .ga { margin: 6px 0 0; }
+
+  .btn { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  kbd { font: 500 .875em var(--sans); padding: 1px 7px; border: 1px solid var(--desk-line); border-bottom-width: 2px; border-radius: 5px; background: var(--paper); color: var(--ink); white-space: nowrap; }
+  code { font: .875em Consolas, "Cascadia Mono", monospace; background: var(--note-wash); padding: 1px 6px; border-radius: 4px; color: var(--ink); word-break: break-all; }
+
+  .note { background: var(--note-wash); border-radius: 8px; padding: 16px 20px; margin: 18px 0; color: var(--muted); font-size: .9375rem; }
+  .note b { color: var(--ink); }
+  .warn { background: var(--warn-wash); border-left: 3px solid var(--warn-bar); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 18px 0; color: var(--warn-ink); font-size: .9375rem; }
+  .warn b { color: var(--warn-ink); }
+
+  table { width: 100%; border-collapse: collapse; font-size: .9375rem; margin: 8px 0 18px; }
+  th, td { text-align: left; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  th { font-weight: 500; color: var(--muted); font-size: .875rem; border-bottom-color: var(--ink); }
+  td { color: var(--muted); }
+  td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
+
+  dl.faq { margin: 0; }
+  .faq dt { font-weight: 600; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .faq dt:first-child { border-top: 0; padding-top: 0; }
+  .faq dd { margin: 6px 0 18px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--rule); padding: 32px 0 48px; color: var(--muted); font-size: .875rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .toc { position: static; border: 1px solid var(--rule); border-radius: 8px; padding: 16px 20px; }
+    .top nav a:not([aria-current]) { display: none; }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: calc(100% - 40px); }
+    .brand span { display: none; }
+    td:first-child { white-space: normal; }
+  }
+  @media print {
+    .desk, .toc, .skip, footer { display: none; }
+    .layout { display: block; padding: 0; }
+    article > section { break-inside: avoid-page; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="desk">
+  <header class="wrap top">
+    <a class="brand" href="./"><img src="img/mark.svg" alt="" width="26" height="26"><b>Edufiner</b><span>물품 구입 품의 도우미</span></a>
+    <nav aria-label="사이트">
+      <a href="./">내려받기</a>
+      <a href="guide.html" aria-current="page">사용 설명서</a>
+    </nav>
+  </header>
+  <div class="wrap title">
+    <h1>사용 설명서</h1>
+    <p>처음 설치부터 기안 한 건을 저장하기까지 화면 순서대로 안내합니다. 처음이시면 1번부터 3번까지만 읽으셔도 바로 쓰실 수 있습니다.</p>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="차례">
+    <p>차례</p>
+    <ol>
+      <li><a href="#install">설치</a></li>
+      <li><a href="#first">처음 한 번 할 일</a></li>
+      <li><a href="#flow">기안 순서</a></li>
+      <li><a href="#chrome">평소 크롬에서 보내기</a></li>
+      <li><a href="#sites">자주 쓰는 사이트 추가</a></li>
+      <li><a href="#shipping">배송비 넣는 법</a></li>
+      <li><a href="#meal">협의회 식비·다과</a></li>
+      <li><a href="#share">학교 설정 나누기</a></li>
+      <li><a href="#undo">새 기안과 되돌리기</a></li>
+      <li><a href="#privacy">내 정보는 어디에</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+    </ol>
+  </nav>
+
+  <article id="main">
+    <section id="install">
+      <h2>설치</h2>
+      <ol class="do">
+        <li><div><a href="./">내려받기 페이지</a>에서 <span class="btn">Windows용 내려받기</span>를 눌러 <code>Edufiner-Setup-버전.exe</code>를 받습니다.</div></li>
+        <li><div>받은 파일을 실행합니다. "Windows의 PC 보호" 창이 뜨면 <kbd>추가 정보</kbd>를 누른 뒤 <kbd>실행</kbd>을 누릅니다. 아직 코드 서명을 받지 않아서 뜨는 창입니다.</div></li>
+        <li><div>관리자 권한 없이 내 Windows 계정에만 설치됩니다. 시작 메뉴에 Edufiner가 생기고, 바탕 화면 바로 가기는 설치할 때 고릅니다.</div></li>
+      </ol>
+      <ul class="ga">
+        <li data-n="가.">설치하지 않고 쓰려면 <code>Edufiner.exe</code>만 받아 실행해도 됩니다.</li>
+        <li data-n="나.">새 버전을 설치하면 쓰던 설정과 기안 이력이 그대로 이어집니다.</li>
+        <li data-n="다.">지울 때는 Windows 설정 → 앱에서 Edufiner를 지웁니다. 설정, 기안 이력, 저장한 로그인은 남아서 다시 설치하면 이어서 쓸 수 있습니다.</li>
+        <li data-n="라.">노트북처럼 작은 화면에서는 창이 최대화되고, 쇼핑몰 화면이 축소되어 로그인 화면이 한눈에 보입니다.</li>
+      </ul>
+    </section>
+
+    <section id="first">
+      <h2>처음 한 번 할 일</h2>
+
+      <h3>가. 기본 쇼핑몰을 정하고 로그인하기</h3>
+      <p>처음에는 G마켓이 기본 쇼핑몰입니다. 학교에서 주로 쓰는 곳이 다르면 바꿔 두세요.</p>
+      <ol class="do">
+        <li><div><b>쇼핑몰</b> 탭의 바로 가기(예: 학교장터)를 오른쪽 클릭하고 <span class="btn">[기본 쇼핑몰로 정하기]</span>를 누릅니다. 설정 → 쇼핑몰 → <b>기본 쇼핑몰</b>에서 골라도 됩니다.</div></li>
+        <li><div>기본 쇼핑몰은 바로 가기에서 굵게 보이고, 앱을 켤 때 먼저 열립니다. 로그인 단추 이름도 <span class="btn">[학교장터 로그인]</span>처럼 바뀝니다.</div></li>
+        <li><div><span class="btn">[○○ 로그인]</span>을 눌러 한 번 로그인하면 다음 실행 때도 유지됩니다.
+          <ul class="ga">
+            <li data-n="가.">G마켓은 로그인 화면이 바로 열리고, 로그인하면 장바구니로 돌아옵니다.</li>
+            <li data-n="나.">다른 쇼핑몰은 그 쇼핑몰이 열리면 화면의 로그인을 누르면 됩니다.</li>
+          </ul></div></li>
+      </ol>
+      <div class="note"><b>로그인 기억:</b> 쇼핑몰에서 로그인하면 아래 상태 줄에 <span class="btn">[저장]</span>이 나옵니다. 저장하면 다음부터 아이디와 비밀번호가 채워집니다. 설정 창의 <span class="btn">[저장한 로그인 지우기]</span>로 한 번에 지울 수 있습니다.</div>
+
+      <h3>나. 에듀파인 엑셀 서식 확인하기</h3>
+      <p>따로 등록하지 않아도 에듀파인 <b>품목내역(통합)</b> 양식(.xls)으로 저장합니다. 에듀파인 품의등록에서 내려받는 양식 그대로 내용, 규격, 단위, 수량, 예상단가를 채웁니다.</p>
+      <table>
+        <thead><tr><th scope="col">설정 → 엑셀 서식</th><th scope="col">들어가는 칸</th></tr></thead>
+        <tbody>
+          <tr><td>품목내역(통합) .xls (기본)</td><td>내용, 규격, 단위, 수량, 예상단가</td></tr>
+          <tr><td>품목내역 .xlsx</td><td>순번, 내용, 규격, 수량, 단위, 예상단가, 예상금액</td></tr>
+          <tr><td>물품내역 (행정실 원인행위용)</td><td>품명, 규격, 수량, 단위, 예상단가, 예상금액, 용도</td></tr>
+          <tr><td>직접 지정</td><td>열 이름과 순서를 직접 적습니다.</td></tr>
+        </tbody>
+      </table>
+      <ul class="ga">
+        <li data-n="가.">설정에서 품목내역과 함께 물품내역도 저장하게 할 수 있습니다.</li>
+        <li data-n="나.">학교 양식이 다르면 에듀파인에서 품목내역 엑셀 서식을 내려받아 <span class="btn">[다른 저장 ▾ → 에듀파인 양식 등록]</span>으로 고르세요. 앱이 머리글을 찾아 그 양식 그대로 채웁니다. .xls와 .xlsx 모두 됩니다.</li>
+        <li data-n="다.">규격이 비어 있으면 공백 한 칸을 넣습니다. 규격 열이 통째로 비면 에듀파인이 서식을 읽지 못하기 때문입니다.</li>
+      </ul>
+
+      <h3>다. 설정 채우기</h3>
+      <p>오른쪽 위 <b>설정</b>에서 학교명, 기본 납품 장소, 우리 학교 기안문 예시를 넣습니다. 기안문 예시는 AI가 문체를 따라 쓰는 데 씁니다. 같은 학교 선생님이 이미 설정 파일을 만들어 두셨다면 <a href="#share">학교 설정 나누기</a>로 한 번에 받을 수 있습니다.</p>
+    </section>
+
+    <section id="flow">
+      <h2>기안 순서</h2>
+      <p>앱 화면은 품의서와 같은 순서입니다. 위에서부터 채워 내려가면 됩니다.</p>
+
+      <h3>가. 기안 정보</h3>
+      <ul class="ga">
+        <li data-n="1)">제목과 구입 목적을 적습니다.</li>
+        <li data-n="2)">관련 근거는 한 번 쓰면 저장되어, 다음부터 ▾ 목록에서 고릅니다.</li>
+        <li data-n="3)">교육청 공문이 근거라면 <span class="btn">[공문으로 입력]</span>을 누르고 공문 첫머리를 붙여넣거나 캡처합니다. <code>○○교육청 ○○과-12345(2026. 3. 2.) 「제목」</code> 모양으로 들어갑니다.</li>
+        <li data-n="4)">근거가 여럿이면 본문에서 가., 나.로 나뉩니다.</li>
+      </ul>
+
+      <h3>나. 품목 가져오기</h3>
+      <p>품목이 비어 있으면 가운데에 자주 쓰는 세 가지가 보입니다.</p>
+      <table>
+        <thead><tr><th scope="col">방법</th><th scope="col">이럴 때</th></tr></thead>
+        <tbody>
+          <tr><td>장바구니에서 읽기</td><td>쇼핑몰 탭에서 살 물품을 체크한 뒤 누릅니다. 체크한 품목과 판매자별 배송비를 읽습니다.</td></tr>
+          <tr><td>견적서 파일</td><td>쇼핑몰에서 받은 견적서(G마켓·옥션·아이스크림몰 .xls, 11번가 .pdf)나 에듀파인 품목내역 엑셀(.xls, .xlsx)을 읽습니다. 품의 합계가 견적서 금액과 같은지 바로 확인합니다.</td></tr>
+          <tr><td>협의회 식비·다과</td><td>식당이나 가게에서 결제한 협의회비를 기안합니다. 영수증 사진으로 금액을 채울 수 있습니다. <a href="#meal">7번</a>을 보세요.</td></tr>
+        </tbody>
+      </table>
+      <ul class="ga">
+        <li data-n="가.">화면 캡처, 영수증 사진, 붙여넣기, AI로 정리, 직접 입력은 <span class="btn">[다른 방법 ▾]</span>에 있습니다. 품목이 생기면 이 단추가 <span class="btn">[품목 가져오기 ▾]</span>로 바뀝니다.</li>
+        <li data-n="나.">견적서, 엑셀, 사진 파일은 창에 끌어다 놓아도 됩니다.</li>
+        <li data-n="다.">이미 품목이 있을 때 새로 가져오면 이어 붙일지, 새로 바꿀지 묻습니다.</li>
+      </ul>
+
+      <h3>다. 확인</h3>
+      <p>합계는 붉은 도장으로 보입니다. 도장 왼쪽에 두 가지 안내가 나옵니다.</p>
+      <ul class="ga">
+        <li data-n="1)"><b>노란 상자</b>는 꼭 고칠 것입니다. 예: 견적서와 금액이 다름, 배송비가 빠짐, 1인 기준 초과.</li>
+        <li data-n="2)"><b>회색 안내</b>는 알아 둘 것입니다. 예: 금액대별 절차, 비품일 수 있는 품목.</li>
+      </ul>
+      <ul class="ga">
+        <li data-n="가.">[행 추가]를 누르면 수량 1인 새 줄이 생기고 바로 품명을 쓸 수 있습니다. 수량이나 단가를 치는 동안 금액과 합계가 바로 바뀝니다.</li>
+        <li data-n="나.">줄을 지울 때는 줄 끝의 × 단추를 누르거나, 줄을 고르고 <kbd>Delete</kbd>를 누르거나, 오른쪽 클릭합니다.</li>
+        <li data-n="다.">비품이 있고 배송비가 따로 있으면 <span class="btn">[배송비를 단가에 나눠 넣기]</span>를 누를 수 있습니다. <a href="#shipping">6번</a>을 보세요.</li>
+      </ul>
+
+      <h3>라. 본문</h3>
+      <ul class="ga">
+        <li data-n="1)"><span class="btn">[기본 서식으로 쓰기]</span>를 누르면 바로 본문이 채워집니다. 금액은 숫자와 한글로 함께 적습니다.</li>
+        <li data-n="2)"><span class="btn">[AI에게 초안 요청]</span>을 누르면 선생님이 로그인한 AI(Claude, ChatGPT, Gemini) 탭에 요청이 들어갑니다. 답이 나오면 <span class="btn">[AI 답변 가져오기]</span>를 누릅니다.</li>
+      </ul>
+
+      <h3>마. 모두 저장</h3>
+      <p><span class="btn">[모두 저장]</span>(<kbd>Ctrl</kbd>+<kbd>S</kbd>)을 누르면 <code>문서\Edufiner\날짜_제목\</code> 폴더에 다음을 모으고, 기안 이력에도 남깁니다.</p>
+      <ul class="ga">
+        <li data-n="1)">에듀파인 엑셀</li>
+        <li data-n="2)">증빙: 견적서 원본 또는 장바구니 PDF</li>
+        <li data-n="3)">캡처·영수증 이미지</li>
+        <li data-n="4)">기안문 본문</li>
+      </ul>
+      <div class="note">엑셀만 저장, 장바구니 PDF만 저장, 품목 행 복사, 에듀파인 양식 등록은 <span class="btn">[다른 저장 ▾]</span>에 있습니다. [행 복사]는 에듀파인 품목내역 열 순서(품명, 규격, 수량, 단위, 단가)로 복사하므로 에듀파인 표에 바로 붙여넣을 수 있습니다.</div>
+    </section>
+
+    <section id="chrome">
+      <h2>평소 크롬에서 보내기</h2>
+      <p>크롬은 보안 정책상 다른 앱이 크롬 로그인을 가져갈 수 없습니다. 그래서 평소 쓰는 크롬이나 Edge에 작은 확장 <b>"Edufiner로 보내기"</b>를 설치해 장바구니를 앱으로 보냅니다. 앱 안의 쇼핑몰 탭만 쓰신다면 설치하지 않아도 됩니다.</p>
+      <ol class="do">
+        <li><div><span class="btn">[품목 가져오기 ▾ → 평소 크롬에서 보내기]</span>를 누르면 설치 안내가 나옵니다.</div></li>
+        <li><div>주소창에 <code>chrome://extensions</code>(Edge는 <code>edge://extensions</code>)를 열고 <b>개발자 모드</b>를 켭니다.</div></li>
+        <li><div><b>압축해제된 확장 프로그램을 로드</b>를 눌러 안내 창에 나오는 폴더(<code>%LocalAppData%\Edufiner\extension</code>)를 고릅니다.</div></li>
+        <li><div>크롬 장바구니에서 살 물품을 체크하고 Edufiner 아이콘을 누르면 품목이 앱으로 들어옵니다. 이때 앱이 켜져 있어야 합니다.</div></li>
+      </ol>
+      <ul class="ga">
+        <li data-n="가.">정보는 이 PC 안으로만 갑니다. 앱은 Edufiner 확장에서 온 요청만 받습니다.</li>
+        <li data-n="나.">학교 PC 정책으로 개발자 모드가 막혀 있으면 이 방법은 쓸 수 없습니다. 앱 안의 쇼핑몰 탭을 쓰세요.</li>
+      </ul>
+    </section>
+
+    <section id="sites">
+      <h2>자주 쓰는 사이트 추가</h2>
+      <p>교과마다 자주 쓰는 화방, 교구, 실험기구 쇼핑몰을 바로 가기에 넣어 둘 수 있습니다.</p>
+      <ol class="do">
+        <li><div>쇼핑몰 탭 주소 칸에 주소나 사이트 이름을 넣어 그 사이트를 엽니다.</div></li>
+        <li><div>바로 가기 줄 끝의 <span class="btn">[＋ 이 사이트 추가]</span>를 누릅니다. 장바구니 화면에서 추가해 두면 누를 때 바로 장바구니가 열립니다.</div></li>
+      </ol>
+      <ul class="ga">
+        <li data-n="가.">이름 바꾸기, 빼기, 기본 쇼핑몰로 정하기는 바로 가기를 오른쪽 클릭해서 합니다.</li>
+        <li data-n="나.">등록하지 않은 사이트에서도 [장바구니에서 읽기]는 체크한 품목을 범용 방식으로 읽습니다. 잘 안 읽히면 화면 캡처나 AI로 정리를 쓰세요.</li>
+      </ul>
+    </section>
+
+    <section id="shipping">
+      <h2>배송비 넣는 법</h2>
+      <ul class="ga">
+        <li data-n="가.">인터넷 구매는 <b>배송료를 포함한 가격으로 품의</b>합니다(충북교육청 「학교회계 묻고 답하기」).</li>
+        <li data-n="나.">소모품만 있으면 '배송비' 한 줄로 넣는 것이 기본입니다.</li>
+        <li data-n="다.">비품이 섞여 있으면 단가에 나눠 넣기를 권합니다. 물품 취득금액은 단가, 세금, 부대경비를 더한 금액이기 때문입니다(K-에듀파인 물품관리 매뉴얼).</li>
+      </ul>
+      <div class="warn"><b>학교마다 처리 방식이 다를 수 있습니다.</b> 처음 한 번은 행정실에 확인하세요.</div>
+    </section>
+
+    <section id="meal">
+      <h2>협의회 식비·다과</h2>
+      <p>품목 가져오기에서 <span class="btn">협의회 식비·다과</span>를 고르면 협의회비 기안 화면이 됩니다. 영수증 사진을 넣으면 금액을 채웁니다.</p>
+      <ul class="ga">
+        <li data-n="가.">기본 기준은 1인 1회 4만 원 이하입니다(부산광역시교육청 「2026학년도 학교회계 예산편성 기본지침」, 간담회 등의 식사·다과·음료). 넘으면 사유를 적어야 합니다.</li>
+        <li data-n="나.">회의·협의회 경비는 업무추진비로 편성하고, 결제는 학교 신용카드가 원칙입니다.</li>
+        <li data-n="다.">50만 원 이상이면 증빙에 주된 상대방(참석자)의 소속과 성명을 적어야 합니다.</li>
+      </ul>
+      <div class="note">기준 금액과 본문 서식은 <b>설정</b>에서 우리 교육청 지침에 맞게 고칠 수 있습니다.</div>
+    </section>
+
+    <section id="share">
+      <h2>학교 설정 나누기</h2>
+      <p>한 분이 설정을 맞춰 두면 같은 학교 선생님은 파일 하나로 받을 수 있습니다.</p>
+      <ol class="do">
+        <li><div>설정 → <span class="btn">학교 설정 내보내기</span>로 <code>.edufiner</code> 파일을 만들어 나눠 줍니다.</div></li>
+        <li><div>받은 선생님은 설정 → <span class="btn">학교 설정 가져오기</span>로 그 파일을 고릅니다. 가져오기 전에 무엇이 들어오는지 보여 줍니다.</div></li>
+      </ol>
+      <ul class="ga">
+        <li data-n="가.">담기는 것: 학교명, 근거 목록, 본문 서식, 금액 안내, 엑셀 서식, 등록한 에듀파인 양식, 쇼핑몰 바로 가기, 기본 쇼핑몰.</li>
+        <li data-n="나.">기안자 이름, 저장 폴더, 저장한 로그인은 담기지 않고 각자 그대로 남습니다.</li>
+        <li data-n="다.">바로 가기는 지금 목록에 더해집니다. 기본 쇼핑몰은 함께 받은 바로 가기 안에 있는 주소일 때만 바뀝니다.</li>
+      </ul>
+    </section>
+
+    <section id="undo">
+      <h2>새 기안과 되돌리기</h2>
+      <table>
+        <thead><tr><th scope="col">기능</th><th scope="col">하는 일</th></tr></thead>
+        <tbody>
+          <tr><td>새 기안 <kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>모든 칸을 비웁니다. 저장하지 않은 내용이 있으면 먼저 묻습니다. 앱을 닫을 때도 같습니다.</td></tr>
+          <tr><td>되돌리기</td><td>품목을 지우거나 바꾸거나 본문을 덮어쓰면 상태 줄에 [되돌리기]가 나옵니다.</td></tr>
+          <tr><td>모두 저장 <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>제목이 있어야 저장됩니다. 같은 폴더에 다시 저장하면 지난번 파일을 지우고 새로 씁니다. 저장한 뒤 상태 줄에 [폴더 열기]가 나옵니다.</td></tr>
+          <tr><td>어두운 화면</td><td>머리띠의 [어두운 화면]/[밝은 화면]으로 바꿉니다. 처음에는 Windows 설정을 따릅니다.</td></tr>
+        </tbody>
+      </table>
+      <p>장바구니 PDF는 쇼핑몰 탭에서 품목을 읽은 그 장바구니 화면일 때만 증빙으로 저장합니다.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>내 정보는 어디에</h2>
+      <ul class="ga">
+        <li data-n="가.">기안 내용, 설정, 이력은 이 PC에만 저장합니다. Edufiner가 따로 받아 가는 서버는 없습니다.</li>
+        <li data-n="나.">AI 초안을 부탁할 때만 선생님이 로그인한 AI 사이트로 내용이 갑니다. 보내기 전에 전화번호와 주민번호 모양은 가립니다.</li>
+        <li data-n="다.">저장한 쇼핑몰 로그인은 Windows 암호화로 보관해서 이 PC의 내 Windows 계정에서만 풀립니다. 저장한 사이트에만 넘기고, 에듀파인과 AI 탭에서는 쓰지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문</h2>
+      <dl class="faq">
+        <dt>장바구니를 읽었는데 품목이 비어 있거나 빠졌어요.</dt>
+        <dd>살 물품에 체크했는지 먼저 보세요. 체크한 품목만 읽습니다. 쇼핑몰 화면이 바뀌어 못 읽을 때는 [다른 방법 ▾]의 화면 캡처나 붙여넣기, 또는 견적서 파일을 쓰세요.</dd>
+        <dt>쇼핑몰 화면이 하얗게 비어 있어요.</dt>
+        <dd>Windows의 WebView2 런타임이 없는 오래된 PC일 수 있습니다. Windows 11과 업데이트한 Windows 10에는 들어 있습니다. 없다면 Microsoft에서 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 런타임</a>을 설치하세요.</dd>
+        <dt>에듀파인이 엑셀 파일을 읽지 못해요.</dt>
+        <dd>학교 에듀파인에서 품목내역 엑셀 서식을 직접 내려받아 [다른 저장 ▾ → 에듀파인 양식 등록]으로 등록하세요. 그다음부터는 그 양식 그대로 채웁니다.</dd>
+        <dt>저장한 파일은 어디에 있나요?</dt>
+        <dd><code>문서\Edufiner\날짜_제목\</code> 폴더입니다. 저장 직후 상태 줄의 [폴더 열기]를 눌러도 됩니다. 저장 폴더는 설정에서 바꿀 수 있습니다.</dd>
+        <dt>앱을 두 번 켜면 어떻게 되나요?</dt>
+        <dd>한 번에 하나만 뜹니다. 이미 켜져 있으면 그 창이 앞으로 나옵니다.</dd>
+        <dt>문제를 찾았어요.</dt>
+        <dd><a href="https://github.com/hermits-diner/edufiner-download/issues">GitHub 이슈</a>로 알려 주세요. 어떤 쇼핑몰의 어떤 화면이었는지 적어 주시면 고치기 쉽습니다.</dd>
+      </dl>
+    </section>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="./">내려받기 페이지로</a> · 문제를 찾으셨으면 <a href="https://github.com/hermits-diner/edufiner-download/issues">GitHub 이슈</a>로 알려 주세요.</p>
+    <p>글꼴: IBM Plex Sans KR, 고운바탕 (SIL Open Font License)</p>
+  </div>
+</footer>
+</body>
+</html>
